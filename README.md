@@ -2,9 +2,9 @@
 
 Ten bilingual, predict-then-reveal exercises on 2D coordinate frames. Learn why a point and a free vector transform differently, how to invert a frame transform, and why composition order matters.
 
-**Quick start:** download `index.html` and open it in a desktop browser. No installation, account or API key. Read the coordinate convention, predict the result on paper, enter two integers, and reveal the calculation. Try all ten exercises, then restart to compare your first predictions. English and simplified Chinese are built in.
+**Quick start:** open [index.html](./index.html) on GitHub, click **Download raw file**, then open the saved HTML in a desktop browser. No installation, account or API key. Read the coordinate convention, predict the result on paper, enter two integers, and reveal the calculation. Try all ten exercises, then restart to compare your first predictions. English and simplified Chinese are built in.
 
-**快速开始：** 下载 `index.html` 后用桌面浏览器打开。先在纸上预测坐标，再填入两个整数揭晓答案；完成十题后可查看错因模式、重新挑战。无需安装或联网。
+**快速开始：** 打开 [index.html 文件页](./index.html)，点击 **Download raw file（下载原始文件）** 后，用桌面浏览器打开。先在纸上预测坐标，再填入两个整数揭晓答案；完成十题后可查看错因模式、重新挑战。无需安装或联网。
 
 ## What this prototype does
 - Original exercises with quarter-turn rotations and integer coordinates.
