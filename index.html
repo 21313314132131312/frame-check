@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>坐标换帧实验室 · Frame Check</title>
+<style>
+:root{color-scheme:light;--ink:#14243a;--muted:#44566b;--paper:#f5f6f2;--white:#fff;--line:#d1d9df;--navy:#12283a;--blue:#12597b;--teal:#086759;--red:#963c2f;--amber:#946310;--focus:#d2820a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}button,input,select{font:inherit}button,select,input{min-height:44px;border:1px solid #9caeb9;border-radius:10px;background:var(--white);color:var(--ink)}button,select{cursor:pointer}button{padding:.5rem .9rem;font-weight:700}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button.primary{background:var(--teal);border-color:var(--teal);color:var(--white)}header{background:var(--navy);color:#fff;padding:1.25rem max(1.15rem,calc((100vw - 1160px)/2));padding-bottom:1.4rem}.headrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#aadfce}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.03em;line-height:1.3}.subtitle{color:#d3e8ee;max-width:60ch;margin-top:.35rem}header button{background:#203d51;color:#fff;border-color:#7597a7}main{max-width:1160px;margin:auto;padding:1rem 1.15rem 2rem}.panel,details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.12rem;box-shadow:0 8px 21px #14243a07}.intro{margin-bottom:1rem}summary{cursor:pointer;color:var(--blue);font-weight:800}.tutorial{padding-top:.7rem;display:grid;gap:.45rem}.formula,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-weight:650;overflow-wrap:anywhere}.formula{color:var(--blue);background:#eef6f8;padding:.5rem .75rem;border-radius:8px}.toolbar{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}.toolbar label{font-weight:700;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.toolbar select{padding:.4rem .65rem;max-width:100%}.stats{font-size:.93rem;font-weight:700;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}.pill{display:inline-block;padding:.2rem .7rem;border-radius:99px;color:#12597b;background:#e9f3f7;font-size:.85rem;font-weight:800;margin-bottom:.55rem}.prompt{font-size:1.1rem;font-weight:750;margin:.9rem 0 .4rem}.story{color:var(--muted);margin:.5rem 0}.defs{display:grid;gap:.65rem;margin:.85rem 0}.matrix-card{padding:.65rem;border:1px solid var(--line);border-radius:11px;background:#f7fafb}.matrix-title{font-weight:750;font-size:.93rem}.matwrap{display:flex;align-items:center;gap:.55rem;margin-top:.3rem;flex-wrap:wrap}.matrix{display:grid;grid-template-columns:repeat(3,minmax(2.35ch,1fr));text-align:right;gap:.08rem .6rem;padding:.15rem .55rem;border-left:2px solid var(--blue);border-right:2px solid var(--blue);border-radius:6px;max-width:100%;font:650 1rem ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.matrix span{min-width:2ch}.inputpair{display:flex;gap:.75rem;flex-wrap:wrap;margin:.8rem 0}.inputpair label{font-weight:700;flex:1;min-width:110px}.inputpair input{display:block;width:100%;padding:.45rem .65rem;margin-top:.3rem;font-variant-numeric:tabular-nums}.caption{color:var(--muted);font-size:.91rem}.error{color:var(--red);font-weight:650;margin:.45rem 0}.feedback{border-left:5px solid var(--teal);background:#e9f5ef;padding:.85rem;border-radius:10px;margin-top:.9rem;display:grid;gap:.5rem}.feedback.miss{border-color:var(--red);background:#fff0eb}.feedback h3{font-size:1.1rem}.feedback{word-break:normal;overflow-wrap:anywhere}.steps{margin:.35rem 0 .2rem;padding-left:1.3rem}.legend{display:flex;gap:.6rem;flex-wrap:wrap;font-weight:700;font-size:.91rem}.legend span{padding:.18rem .55rem;border-radius:7px;border:1px solid #b3c5cd}.legend-a{color:#435b6b}.legend-b{color:#12597b}.legend-c{color:#97470b}.svg-shell{border:1px solid var(--line);border-radius:12px;background:#f9fbfc;margin:.7rem 0;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;paint-order:stroke fill;stroke:#f9fbfc;stroke-width:3px;stroke-linejoin:round}svg .tick{font-size:10px;font-weight:500;fill:#596c79}.graphtext{min-height:3.4rem;color:var(--muted);font-size:.92rem}.navigation{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-top:1rem}.small{font-size:.86rem;color:var(--muted);margin-top:1rem}footer{font-size:.85rem;color:var(--muted);margin-top:.9rem}#summaryBox{margin-top:1rem}#summaryBox h2{font-size:1.1rem}.reset{font-weight:550}button#revealBtn{width:100%}[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.toolbar{gap:.6rem}.stats{width:100%}.panel,details{padding:.9rem}.headrow{gap:.55rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="eyebrow" id="kicker">纸上坐标 · Vol. 01</div><h1 id="pageTitle">坐标换帧实验室</h1><p class="subtitle" id="subtitle"></p></div><button type="button" id="langBtn">English</button></div></header>
+<main>
+<details class="intro" open><summary id="tutorialTitle"></summary><div class="tutorial" id="tutorialBody"></div></details>
+<div class="toolbar"><label for="levelSelect"><span id="levelLabel"></span><select id="levelSelect"></select></label><div class="stats" id="stats" role="status" aria-live="polite"></div></div>
+<div class="grid">
+<section class="panel" aria-labelledby="missionTitle">
+<div class="pill" id="topic"></div><h2 id="missionTitle"></h2><p class="story" id="story"></p>
+<div id="defs" class="defs"></div><p class="prompt" id="prompt"></p><p class="caption" id="kindRule"></p>
+<form id="answerForm" novalidate>
+<div class="inputpair"><label for="answerX"><span id="labelX"></span><input id="answerX" name="x" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8" aria-describedby="inputHint errorMsg"></label><label for="answerY"><span id="labelY"></span><input id="answerY" name="y" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8" aria-describedby="inputHint errorMsg"></label></div>
+<p id="inputHint" class="caption"></p><p id="errorMsg" class="error" role="alert"></p><button class="primary" id="revealBtn" type="submit"></button>
+</form>
+<div id="feedback" class="feedback" hidden tabindex="-1" aria-live="polite"></div>
+<div class="navigation"><button id="prevBtn" type="button"></button><button id="nextBtn" type="button"></button></div>
+</section>
+<section class="panel" aria-labelledby="diagramTitle">
+<h2 id="diagramTitle"></h2><p class="caption" id="diagramHint"></p><div id="legend" class="legend"></div><div class="svg-shell"><svg id="diagram" viewBox="0 0 520 390" role="img" aria-labelledby="diagramTitle" aria-describedby="graphText"></svg></div><p id="graphText" class="graphtext"></p><p id="plotRule" class="small"></p>
+</section>
+</div>
+<section id="summaryBox" class="panel" hidden aria-live="polite"></section>
+<footer><p id="scope"></p><button class="reset" id="resetBtn" type="button"></button></footer>
+</main>
+<script id="frame-core">
+'use strict';
+(function(g){
+const tr=(zh,en)=>({zh,en});
+const rot=(angle)=>{
+  const lookup={0:[[1,0],[0,1]],90:[[0,-1],[1,0]],180:[[-1,0],[0,-1]],270:[[0,1],[-1,0]]};
+  if(!Number.isInteger(angle)||angle%90!==0)throw new RangeError('Only integer multiples of 90° are supported.');
+  return lookup[((angle%360)+360)%360].map(r=>r.slice());
+};
+const transform=(angle,p)=>{
+  if(!Array.isArray(p)||p.length!==2||!p.every(Number.isSafeInteger))throw new TypeError('Expected integer translation pair.');
+  const r=rot(angle);
+  return [[r[0][0],r[0][1],p[0]],[r[1][0],r[1][1],p[1]],[0,0,1]];
+};
+const I=()=>transform(0,[0,0]);
+const clean=n=>Object.is(n,-0)?0:n;
+const multiply=(a,b)=>a.map((row)=>[0,1,2].map(j=>clean(row.reduce((sum,v,k)=>sum+v*b[k][j],0))));
+const inverse=t=>{
+  const [[a,b,x],[c,d,y]]=t;
+  return [[a,c,clean(-a*x-c*y)],[b,d,clean(-b*x-d*y)],[0,0,1]];
+};
+const apply=(t,q,w)=>{
+  if(w!==0&&w!==1)throw new RangeError('w must be 0 or 1.');
+  return [0,1].map(i=>clean(t[i][0]*q[0]+t[i][1]*q[1]+t[i][2]*w));
+};
+const tf=(to,from,angle,p)=>({to,from,angle,p});
+const d=(pair,code)=>({pair,code});
+const tasks=[
+{id:'01',topic:tr('平移 · 原点','Translation · origin'),title:tr('移开的透明纸','Shifted tracing paper'),story:tr('把透明方格纸 B 放到桌面 A 上，两个坐标轴方向相同。','Tracing grid B rests on sheet A with parallel axes.'),frames:[tf('A','B',0,[3,-2])],path:['B','A'],q:[1,4],w:1,diagnostics:[d([1,4],'omitT'),d([-2,6],'subtractT'),d([4,6],'translateSign')]},
+{id:'02',topic:tr('旋转 · 正方向','Rotation · sign'),title:tr('四分之一圈','Quarter turn'),story:tr('纸 B 的原点已固定，x 轴相对 A 逆时针转了 90°。','Paper B has a fixed origin and its x-axis is turned 90° counterclockwise from A.'),frames:[tf('A','B',90,[2,1])],path:['B','A'],q:[2,1],w:1,diagnostics:[d([3,-1],'rotationSign'),d([-2,4],'translateFirst'),d([4,2],'omitR'),d([-1,2],'omitT')]},
+{id:'03',topic:tr('旋转 · 负方向','Rotation · negative angle'),title:tr('顺时针图签','Clockwise label'),story:tr('一张打印图签 B 在方格纸 A 上顺时针摆放。','Printed label B is placed clockwise on grid A.'),frames:[tf('A','B',-90,[-1,2])],path:['B','A'],q:[2,3],w:1,diagnostics:[d([-4,4],'rotationSign'),d([5,-1],'translateFirst'),d([3,-2],'omitT')]},
+{id:'04',topic:tr('逆变换 · 顺序','Inverse · order'),title:tr('从桌面读回纸面','Read back onto paper'),story:tr('你知道桌面 A 上点的位置，要查回透明纸 B 上的读数。','You know where a dot lies on sheet A and want its reading on grid B.'),frames:[tf('A','B',90,[3,1])],path:['A','B'],q:[2,4],w:1,diagnostics:[d([-1,3],'forwardOrSubtract'),d([4,-2],'inverseOmitT'),d([1,-3],'inverseWrongOrder')]},
+{id:'05',topic:tr('逆变换 · 两次换算','Inverse · two steps'),title:tr('反读小地图','Reverse map reading'),story:tr('地图 A 上的标记已知，局部纸片 B 的原点和朝向已给出。','A mark is known on map A; the origin and orientation of inset B are given.'),frames:[tf('A','B',-90,[-2,3])],path:['A','B'],q:[-1,5],w:1,diagnostics:[d([3,4],'forwardInstead'),d([-5,-1],'inverseOmitT'),d([-3,-4],'inverseWrongOrder'),d([1,2],'inverseSubtractOnly')]},
+{id:'06',topic:tr('齐次坐标 · 自由向量','Homogeneous · free vector'),title:tr('箭头不是图钉','Arrow, not a pin'),story:tr('纸 B 上有一支表示位移差的箭头，只问方向和长度，不问箭头尾部的位置。','Grid B shows a displacement arrow; only direction and magnitude matter, not its tail position.'),frames:[tf('A','B',90,[1,-2])],path:['B','A'],q:[3,1],w:0,diagnostics:[d([0,1],'pointForVector'),d([1,-3],'rotationSign'),d([3,1],'omitR')]},
+{id:'07',topic:tr('自由向量 · 逆变换','Free vector · inverse'),title:tr('反读位移差','Reverse displacement'),story:tr('A 上一条线段的两端之差已给出，把同一个自由向量写成纸 B 的坐标。','A displacement between two marks is given in A. Express the same free vector in B.'),frames:[tf('A','B',-90,[3,2])],path:['A','B'],q:[2,-1],w:0,diagnostics:[d([3,-1],'pointForVector'),d([-1,-2],'forwardInstead'),d([2,-1],'omitR')]},
+{id:'08',topic:tr('连乘 · 换帧顺序','Composition · frame order'),title:tr('三张纸叠放','Three stacked grids'),story:tr('纸 C 贴在纸 B 上，B 又放在纸 A 上。两组相邻框架关系均已知。','Grid C sits on B; B sits on A. Both adjacent frame relations are given.'),frames:[tf('A','B',90,[2,1]),tf('B','C',0,[1,3])],path:['C','B','A'],q:[2,-1],w:1,diagnostics:[d([4,6],'reverseOrUnrotated'),d([3,3],'skipFirst'),d([3,2],'skipLast')]},
+{id:'09',topic:tr('连乘 · 平移所在框架','Composition · translation frame'),title:tr('两块嵌套图签','Two nested labels'),story:tr('C 的原点以 B 的坐标描述，而 B 的原点以 A 的坐标描述。','C’s origin is described in B coordinates, while B’s origin is described in A.'),frames:[tf('A','B',-90,[2,-1]),tf('B','C',90,[-2,1])],path:['C','B','A'],q:[1,2],w:1,diagnostics:[d([0,5],'reverseOrder'),d([1,2],'naiveTranslation'),d([4,-2],'skipFirst'),d([-4,2],'skipLast')]},
+{id:'10',topic:tr('综合 · 逆向连乘','Mixed · inverse composition'),title:tr('回到最内层','Back to the inset'),story:tr('你从底层方格纸 A 读取了一个固定点，把读数写回最内层纸 C。','You read a fixed dot on the outer grid A. Express it on the innermost grid C.'),frames:[tf('A','B',90,[2,1]),tf('B','C',-90,[1,2])],path:['A','B','C'],q:[1,4],w:1,diagnostics:[d([1,6],'forwardInstead'),d([-1,4],'reverseOrder'),d([3,1],'skipLast'),d([-2,0],'skipFirst')]}
+];
+const diagnosis={
+omitT:tr('这个结果像是只旋转（或保留原读数），漏掉了原点平移。点的 w=1，所以 p 要计入。','This matches omitting the origin translation. A point has w=1, so p must be included.'),
+subtractT:tr('这个结果像是把 B→A 误做成减平移。此处给定的是 T_AB，应加 B 原点在 A 中的坐标。','This matches subtracting p in a B→A conversion. The given T_AB requires adding the B origin in A.'),
+translateSign:tr('这个结果像是把平移的 y 分量反号。注意 A 的 y 轴朝上。','This matches flipping the sign of the translation’s y component. A’s positive y points up.'),
+rotationSign:tr('这个结果符合使用相反的旋转方向。正角是逆时针；负角是顺时针。','This matches the opposite rotation sign. Positive angles are counterclockwise; negative angles clockwise.'),
+translateFirst:tr('这个结果像是先加 p 再整体旋转。这里 p 已经用 A 坐标表达，应先旋转局部读数再加 p。','This matches adding p and then rotating. Here p is already expressed in A; rotate the local coordinates first, then add p.'),
+omitR:tr('这个结果像是漏掉了轴方向的转换。先看两张纸的 x、y 轴朝向。','This matches omitting the rotation. Check the directions of the two frames’ axes.'),
+forwardOrSubtract:tr('这个值可能来自直接用正向 T_AB，或只做减平移。A→B 需要先减 p 再用 R 的转置。','This value can come from using T_AB directly or only subtracting p. A→B requires subtracting p, then applying R transpose.'),
+forwardInstead:tr('这个结果像是用了相反方向的变换。检查 T 的两个下标，并按所需方向取逆。','This matches a transform in the opposite direction. Check both T subscripts and invert as needed.'),
+inverseOmitT:tr('这个结果像是只做了逆旋转，漏掉了点的位置差。先减 p，再做逆旋转。','This matches inverse rotation alone. Subtract p before inverse rotation for a point.'),
+inverseWrongOrder:tr('这个结果像是先逆旋转，再减原来的 p。p 是 A 坐标，必须先减 p，或使用 -Rᵀp 作逆平移。','This matches inverse rotation followed by subtracting the original p. Subtract p in A first, or use -Rᵀp as inverse translation.'),
+inverseSubtractOnly:tr('这个结果像是只减了原点，没有将坐标转到 B 的轴。再应用 Rᵀ。','This matches subtracting the origin without changing axes. Apply R transpose next.'),
+pointForVector:tr('这个结果符合把自由向量当成图钉点（w=1）。自由向量的 w=0；平移不影响两点差。','This matches treating a free vector as a point (w=1). A free vector has w=0; translation cancels in a difference.'),
+reverseOrUnrotated:tr('这个结果符合交换矩阵顺序，或直接把两个不同框架中的平移相加。先 C→B，再 B→A。','This matches either reversed multiplication or adding translations in different frames without rotation. Convert C→B, then B→A.'),
+reverseOrder:tr('这个结果像是把两个步骤的乘法顺序反了。列向量下，最右边的矩阵先作用。','This matches reversing the two matrix factors. For column vectors, the rightmost matrix acts first.'),
+naiveTranslation:tr('这个结果符合直接相加不同框架的平移。应先将 C 的平移从 B 转到 A，再相加。','This matches adding translations expressed in different frames. First express C’s translation in A, then add.'),
+skipFirst:tr('这个结果像是漏掉了第一段转换，直接把输入数字交给后一个框架。','This matches skipping the first conversion and passing the input numbers to the later frame.'),
+skipLast:tr('这个结果像是停在中间框架，还没有完成最后一段转换。','This matches stopping at the intermediate frame, before the last conversion.'),
+other:tr('目前的答案不匹配预设的常见错误。逐段核对下标、w、旋转方向与平移顺序，再尝试独立复算。','This answer does not match a predefined misconception. Check the subscripts, w, rotation sign and translation order, then recalculate.'),
+correct:tr('正确：坐标变了，但所描述的几何对象没有变。','Correct: the coordinates changed, but the geometric object did not.')
+};
+const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+function anchors(task){
+  const all={A:I()};
+  for(const f of task.frames){if(!all[f.to])throw new Error('Parent frame must come first.');all[f.from]=multiply(all[f.to],transform(f.angle,f.p));}
+  return all;
+}
+function solve(task){
+  const a=anchors(task),p=task.path;
+  let q=task.q.slice(),full=I();
+  const steps=[];
+  for(let i=1;i<p.length;i++){
+    const from=p[i-1],to=p[i],m=multiply(inverse(a[to]),a[from]),input=q.slice();
+    q=apply(m,q,task.w);full=multiply(m,full);
+    steps.push({from,to,m,input,output:q.slice()});
+  }
+  const world=apply(a[p[0]],task.q,task.w);
+  const readings=Object.fromEntries(Object.keys(a).map(f=>[f,apply(inverse(a[f]),world,task.w)]));
+  return {answer:q,steps,m:full,world,readings,anchors:a};
+}
+function grade(task,pair){
+  if(!Array.isArray(pair)||pair.length!==2||!pair.every(Number.isSafeInteger))throw new TypeError('Expected integer prediction pair.');
+  const answer=solve(task).answer;
+  return equal(pair,answer)?{correct:true,code:'correct'}:{correct:false,code:task.diagnostics.find(item=>equal(item.pair,pair))?.code||'other'};
+}
+function parseInteger(raw){
+  if(typeof raw!=='string')return null;
+  const s=raw.trim().replace(/−/g,'-');
+  if(!/^[+-]?\d{1,6}$/.test(s))return null;
+  return clean(Number(s));
+}
+g.FrameLab=Object.freeze({tasks,diagnosis,rot,transform,multiply,inverse,apply,anchors,solve,grade,parseInteger});
+})(globalThis);
+</script>
+<script id="frame-ui">
+'use strict';
+(function(){
+const core=globalThis.FrameLab,{tasks,diagnosis}=core;
+const $=id=>document.getElementById(id);
+let lang='zh',index=0;
+let predictions=Array(tasks.length).fill(null);
+const t=(zh,en)=>lang==='zh'?zh:en, l=obj=>obj[lang];
+const txt=(id,s)=>{$(id).textContent=s;};
+const pretty=n=>String(n).replace(/^-/,'−');
+const pair=q=>'('+q.map(pretty).join(', ')+')';
+const col=(q,w)=>'['+[...q,w].map(pretty).join(', ')+']ᵀ';
+const sym=(target,source)=>'T_'+target+source;
+const task=()=>tasks[index];
+const node=(name,s,cls)=>{const n=document.createElement(name);if(s!==undefined)n.textContent=s;if(cls)n.className=cls;return n;};
+function matrix(m){
+  const n=node('div',undefined,'matrix');
+  n.setAttribute('role','img');n.setAttribute('aria-label',t('矩阵各行：','Matrix rows: ')+m.map(row=>row.map(pretty).join(', ')).join('; '));
+  for(const row of m)for(const v of row)n.append(node('span',pretty(v)));
+  return n;
+}
+function formula(parent,content){parent.append(node('p',content,'formula'));}
+function tutorial(){
+  const b=$('tutorialBody');b.replaceChildren();
+  b.append(node('p',t('每题 2–5 分钟：读矩阵，先在纸上预测目标框架的 (x,y)，填写并揭晓。下方会解释计算及常见误区。','Allow 2–5 minutes per mission: read the matrix, predict the target-frame (x,y) on paper, then enter and reveal. The explanation identifies common mistakes.')));
+  b.append(node('p',t('约定：每个框架右手平面坐标，x 向右、y 向上（局部轴可旋转）。T_AB 描述 B 的原点和轴在 A 中的坐标；乘 B 列向量得到 A 坐标。同一点并没有移动。','Convention: right-handed planar frames; x to the right and y up before rotation. T_AB describes B’s origin and axes in A coordinates, and maps a B column vector into A. The geometric point stays fixed.')));
+  formula(b,'q_A = R_AB q_B + p_AB · w   |   [q_A; w] = T_AB [q_B; w]');
+  b.append(node('p',t('点用 w=1（计入原点平移）；自由向量/位移差用 w=0（只转方向）。正角逆时针，负角顺时针。','Use w=1 for a point (includes origin translation) and w=0 for a free vector or displacement (rotation only). Positive angles are counterclockwise; negative angles clockwise.')));
+  formula(b,'T_BA = T_AB⁻¹ = [R_ABᵀ, −R_ABᵀp_AB; 0 0, 1]     T_AC = T_AB T_BC');
+  b.append(node('p',t('逆变换：点先减 p 再用 Rᵀ。连乘：从最右边开始作用，检查相邻下标。例：原点 p=(1,−1)，B 比 A 逆时针转 90°，点 q_B=(0,2) 先变成 (−2,0)，加 p 得 q_A=(−1,−1)。','Inverse: subtract p for a point, then use R transpose. Composition: rightmost factor first; match adjacent subscripts. Example: p=(1,−1), B rotated +90° from A, and q_B=(0,2): rotate to (−2,0), then add p to get q_A=(−1,−1).')));
+  b.append(node('p',t('这里所有角度均为 90° 的整数倍，坐标无单位；输入整数，可按 Tab 到各控件、Enter 揭晓。图只是纸面辅助，数值和解释同样完整。','Angles here are multiples of 90° and coordinates are unitless. Enter integers, Tab between controls and press Enter to reveal. The diagram is optional; all numbers and explanations are also presented in text.')));
+}
+function chrome(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=t('坐标换帧实验室 · Frame Check','Frame Check · coordinate frame lab');
+  txt('kicker',t('纸上坐标 · Vol. 01','Paper grids · Vol. 01'));
+  txt('pageTitle',t('坐标换帧实验室','Frame Check'));
+  txt('subtitle',t('先预测，再揭晓。10 道微型挑战，厘清旋转、逆变换、连乘与点/向量。','Predict, reveal, explain. Ten micro-challenges on rotations, inverses, composition, points and vectors.'));
+  txt('langBtn',t('English','中文'));$('langBtn').setAttribute('aria-label',t('Switch to English','切换简体中文'));
+  txt('tutorialTitle',t('2 分钟入门 · 记住 T 的下标','2-minute primer · read the subscripts'));
+  txt('levelLabel',t('挑战','Mission'));
+  txt('diagramTitle',t('纸面示意图（统一以 A 为参考）','Sketch (all drawn in frame A)'));
+  txt('diagramHint',t('原点用圆圈标记，带标签的两条轴延伸 1.5 格。','Origins are marked by circles; labeled axes extend 1.5 units.'));
+  txt('plotRule',t('这是同一物体的坐标重表达，不是物理运动。同一自由向量可从任意位置画起，揭晓时从 A 原点画出。','This is a coordinate re-expression, not physical motion. A free vector can be drawn anywhere; the reveal draws it from A’s origin.'));
+  txt('scope',t('范围：虚构纸面坐标、二维刚体坐标变换。不是三维变换、设备控制、测量或安全验证工具。没有联网、账号、数据上传或保存；刷新会重置进度。','Scope: imaginary paper grids and 2-D rigid coordinate conversions. Not a 3-D, equipment-control, measurement or safety-validation tool. No network, account, upload or storage; refreshing resets progress.'));
+  txt('resetBtn',t('重新开始（清除全部本次答案）','Restart (clear all answers this session)'));
+  tutorial();
+}
+function options(){
+  const s=$('levelSelect');s.replaceChildren();
+  tasks.forEach((q,i)=>{const status=predictions[i]?predictions[i].grade.correct?'✓ ':'× ':'';
+    const o=node('option',status+q.id+' · '+l(q.title));o.value=String(i);s.append(o);
+  });s.value=String(index);
+}
+function stats(){
+  const count=predictions.filter(Boolean).length,correct=predictions.filter(p=>p&&p.grade.correct).length;
+  txt('stats',t(`已揭晓 ${count}/10 · 首次预测正确 ${correct}/10`,`Revealed ${count}/10 · First predictions correct ${correct}/10`));
+  const s=$('summaryBox');s.hidden=count!==tasks.length;s.replaceChildren();
+  if(!s.hidden){
+    s.append(node('h2',t('一轮完成','Round complete')));
+    s.append(node('p',t(`本轮首次预测 ${correct}/10 正确。用上方挑战选择器回看，再重新开始练习。`,`First predictions: ${correct}/10 correct. Revisit a mission using the selector, then restart to practice.`)));
+    const codes=[...new Set(predictions.filter(p=>!p.grade.correct).map(p=>p.grade.code))];
+    if(codes.length){const list=node('ul');for(const c of codes)list.append(node('li',l(diagnosis[c])));s.append(list);}
+  }
+}
+function definitions(q){
+  const area=$('defs');area.replaceChildren();
+  for(const f of q.frames){
+    const c=node('div',undefined,'matrix-card');
+    c.append(node('p',sym(f.to,f.from)+' · '+f.from+' → '+f.to,'matrix-title'));
+    c.append(node('p',t(`${f.from} 的原点在 ${f.to}：`,`Origin of ${f.from} in ${f.to}: `)+pair(f.p)+' · θ = '+pretty(f.angle)+'°','caption'));
+    const math=node('div',undefined,'matwrap');math.append(node('span',sym(f.to,f.from)+' =','mono'),matrix(core.transform(f.angle,f.p)));c.append(math);area.append(c);
+  }
+}
+function feedback(q,p){
+  const box=$('feedback');box.replaceChildren();box.hidden=!p;box.className='feedback'+(p&&!p.grade.correct?' miss':'');
+  if(!p)return;
+  const s=core.solve(q);
+  box.append(node('h3',(p.grade.correct?t('✓ 预测正确','✓ Correct prediction'):t('× 再核对一次','× Check your reasoning'))));
+  box.append(node('p',t('你的预测：','Your prediction: ')+pair(p.pair)+t(' · 正确答案：',' · Correct: ')+pair(s.answer)));
+  box.append(node('p',l(diagnosis[p.grade.code])));
+  const labels=s.steps.map(step=>sym(step.to,step.from)).reverse();
+  const combined=node('div',undefined,'matwrap');combined.append(node('span',sym(q.path.at(-1),q.path[0])+' = '+(labels.length>1?labels.join(' · ')+' = ':''),'mono'),matrix(s.m));box.append(combined);
+  const ol=node('ol',undefined,'steps');
+  for(const step of s.steps){
+    const li=node('li');
+    const forward=q.frames.some(f=>f.from===step.from&&f.to===step.to);
+    const back=q.frames.find(f=>f.to===step.from&&f.from===step.to);
+    let explanation;
+    if(forward)explanation=q.w?t('正向：先旋转，再加目标框架中的原点。','Forward: rotate, then add the origin in the destination frame.'):t('正向：w=0，只旋转，不加平移。','Forward: w=0, rotate only.');
+    else if(back)explanation=q.w?t('逆向：先减原平移，再用 Rᵀ 旋转。','Inverse: subtract the original translation, then use R transpose.'):t('逆向：w=0，只用 Rᵀ。','Inverse: w=0, use R transpose only.');
+    else explanation=t('应用相邻框架变换。','Apply the adjacent frame transform.');
+    li.append(node('p',step.from+' → '+step.to+' · '+explanation));
+    const math=node('div',undefined,'matwrap');math.append(matrix(step.m),node('span','· '+col(step.input,q.w)+' = '+col(step.output,q.w),'mono'));li.append(math);ol.append(li);
+  }box.append(ol);
+}
+const ns='http://www.w3.org/2000/svg';
+function draw(q,p){
+  const svg=$('diagram');svg.replaceChildren();
+  const s=core.solve(q),cx=260,cy=195,k=26;
+  const X=x=>cx+x*k,Y=y=>cy-y*k;
+  const shape=(name,attrs,text)=>{const el=document.createElementNS(ns,name);for(const [a,v] of Object.entries(attrs))el.setAttribute(a,String(v));if(text!==undefined)el.textContent=text;svg.append(el);return el;};
+  const line=(a,b,stroke,width,dash)=>shape('line',{x1:X(a[0]),y1:Y(a[1]),x2:X(b[0]),y2:Y(b[1]),stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})});
+  const label=(q0,content,fill,dx=0,dy=0,extra={})=>shape('text',{x:X(q0[0])+dx,y:Y(q0[1])+dy,fill,...extra},content);
+  for(let i=-9;i<=9;i++){line([i,-7],[i,7],'#dce5e8',1);if(i!==0&&i%2===0)label([i,0],String(i),'#596c79',0,14,{'class':'tick','text-anchor':'middle'});}
+  for(let j=-7;j<=7;j++){line([-9,j],[9,j],'#dce5e8',1);if(j!==0&&j%2===0)label([0,j],String(j),'#596c79',-8,4,{'class':'tick','text-anchor':'end'});}
+  line([-9,0],[9,0],'#93a6b0',1.5);line([0,-7],[0,7],'#93a6b0',1.5);
+  label([9,0],'x_A','#435b6b',-1,-8,{'text-anchor':'end'});label([0,7],'y_A','#435b6b',8,4);
+  const colors={A:'#435b6b',B:'#12597b',C:'#97470b'};
+  const arrow=(a,b,color,width,dash)=>{
+    line(a,b,color,width,dash);
+    const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(!len)return;
+    const ux=dx/len,uy=dy/len;
+    const tip=[X(b[0]),Y(b[1])],left=[X(b[0]-.28*ux-.14*uy),Y(b[1]-.28*uy+.14*ux)],right=[X(b[0]-.28*ux+.14*uy),Y(b[1]-.28*uy-.14*ux)];
+    shape('polygon',{points:[tip,left,right].map(x=>x.join(',')).join(' '),fill:color});
+  };
+  const legend=$('legend');legend.replaceChildren();
+  for(const [i,[f,m]] of Object.entries(Object.entries(s.anchors))){
+    const c=colors[f],o=core.apply(m,[0,0],1),x=core.apply(m,[1.5,0],1),y=core.apply(m,[0,1.5],1);
+    arrow(o,x,c,2.5);arrow(o,y,c,2.5,'5 3');
+    shape('circle',{cx:X(o[0]),cy:Y(o[1]),r:5,fill:'#f9fbfc',stroke:c,'stroke-width':2.5});
+    const offset=Number(i)*6;
+    label(o,'O_'+f,c,7,16+offset);
+    label(x,'x_'+f,c,4,-6-offset);
+    label(y,'y_'+f,c,5,6+offset);
+    legend.append(node('span',f+' · '+pair(o),'legend-'+f.toLowerCase()));
+  }
+  const frameFacts=Object.entries(s.anchors).map(([f,m])=>{const origin=core.apply(m,[0,0],1),x=core.apply(m,[1,0],0),y=core.apply(m,[0,1],0);return f+': O='+pair(origin)+', x='+pair(x)+', y='+pair(y);}).join(' | ');
+  if(p){
+    const target=s.world;
+    if(q.w){shape('circle',{cx:X(target[0]),cy:Y(target[1]),r:8,fill:'#086759',stroke:'#fff','stroke-width':2});label(target,'P_A = '+pair(target),'#086759',10,-12);}
+    else{arrow([0,0],target,'#086759',4);label(target,'v_A = '+pair(target),'#086759',8,-12);}
+    const readings=Object.entries(s.readings).map(([f,v])=>f+' '+pair(v)).join(' · ');
+    txt('graphText',t('揭晓：同一个几何对象的各框架读数：','Reveal: readings of the same geometric object: ')+readings+'. '+t('各框架在 A 中（O 为原点，x/y 为单位轴）：','Frames in A (O origin, x/y unit axes): ')+frameFacts);
+  }else{
+    txt('graphText',t('预测前只显示框架，点或向量在提交后标出。各框架在 A 中（O 为原点，x/y 为单位轴）：','Before a prediction, only frames are drawn. The object appears after submission. Frames in A (O origin, x/y unit axes): ')+frameFacts);
+  }
+}
+function render(preserve){
+  const q=task(),previous=predictions[index];
+  options();stats();
+  txt('topic',l(q.topic));txt('missionTitle',q.id+' / 10 · '+l(q.title));txt('story',l(q.story));definitions(q);
+  const from=q.path[0],to=q.path.at(-1),symbol=q.w?'P':'v';
+  txt('prompt',t('已知','Given ')+symbol+'_'+from+' = '+pair(q.q)+t('，把它写成 ','; express it as ')+symbol+'_'+to+' = (?, ?)'+t('。','.'));
+  txt('kindRule',q.w?t('这是点：w=1。','This is a point: w=1.'):t('这是自由向量（位移差）：w=0。','This is a free vector (displacement): w=0.'));
+  txt('labelX','x_'+to);txt('labelY','y_'+to);
+  txt('inputHint',t('输入两个整数，例如 −2 和 3。揭晓后本题的首次答案将保留。','Enter two integers, e.g. −2 and 3. Revealing locks your first prediction for this round.'));
+  txt('errorMsg','');$('answerX').removeAttribute('aria-invalid');$('answerY').removeAttribute('aria-invalid');
+  if(previous||!preserve){$('answerX').value=previous?String(previous.pair[0]):'';$('answerY').value=previous?String(previous.pair[1]):'';}
+  $('answerX').disabled=$('answerY').disabled=$('revealBtn').disabled=!!previous;
+  txt('revealBtn',previous?t('已揭晓','Revealed'):t('提交预测 · 揭晓解法','Commit prediction · Reveal'));
+  txt('prevBtn',t('← 上一题','← Previous'));$('prevBtn').disabled=index===0;
+  txt('nextBtn',index===tasks.length-1?t('已到末题','Last mission'):t('下一题 →','Next →'));$('nextBtn').disabled=index===tasks.length-1;
+  feedback(q,previous);draw(q,previous);
+}
+function go(i){if(!Number.isInteger(i)||i<0||i>=tasks.length)return;index=i;render(false);if(!predictions[index])$('answerX').focus();}
+$('langBtn').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';chrome();render(true);});
+$('levelSelect').addEventListener('change',()=>go(Number($('levelSelect').value)));
+$('prevBtn').addEventListener('click',()=>go(index-1));$('nextBtn').addEventListener('click',()=>go(index+1));
+$('answerForm').addEventListener('submit',e=>{
+  e.preventDefault();if(predictions[index])return;
+  const raw=[$('answerX'),$('answerY')],vals=raw.map(n=>core.parseInteger(n.value));
+  if(vals.includes(null)){
+    for(let i=0;i<2;i++){if(vals[i]===null)raw[i].setAttribute('aria-invalid','true');else raw[i].removeAttribute('aria-invalid');}
+    txt('errorMsg',t('请输入两个整数（每个最多 6 位数字，可带正负号）。','Enter two integers (up to 6 digits each, optional sign).'));
+    raw[vals.indexOf(null)].focus();return;
+  }
+  predictions[index]={pair:vals,grade:core.grade(task(),vals)};render(false);$('feedback').focus();
+});
+$('resetBtn').addEventListener('click',()=>{predictions=Array(tasks.length).fill(null);index=0;render(false);$('answerX').focus();});
+chrome();render(false);
+})();
+</script>
+</body>
+</html>
